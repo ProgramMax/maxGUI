@@ -11,8 +11,13 @@
 
 #define MAX_COMPILER_MESSAGE( Message ) __pragma( message( Message ) )
 
-#if _MSC_VER > 1951
+#if _MSC_VER > 1952
 	MAX_COMPILER_MESSAGE("Compiling with a newer version of MSVC than max recognizes. Using last known version.");
+#elif _MSC_VER >= 1952
+	// MSVC++ (Visual Studio 2026 / version 18.12)
+	// TODO: This version number probably also matches some earlier version between the previous 18.9 and the current 18.12
+	#define MAX_COMPILER_VERSION_MAJOR 18
+	#define MAX_COMPILER_VERSION_MINOR 12
 #elif _MSC_VER >= 1951
 	// MSVC++ (Visual Studio 2026 / version 18.9)
 	// TODO: This version number probably also matches some earlier version between the previous 18.2 and the current 18.9
